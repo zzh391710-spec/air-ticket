@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>机票业务概念层级树</title>
+<style>
+:root{
+ --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",Helvetica,Arial,sans-serif;
+ --color-text-secondary:#57606a;
+ --color-background-secondary:#f6f8fa;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:0;background:#ffffff;color:#24292f;font-family:var(--font-sans);line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:24px 20px 48px}
+h1{font-size:20px;font-weight:500;margin:0 0 4px}
+.subtitle{font-size:13px;color:var(--color-text-secondary);margin:0 0 18px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px;padding-bottom:14px;border-bottom:1px solid #d0d7de}
+.tab{border:1px solid #d0d7de;background:#f6f8fa;color:#24292f;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-sans)}
+.tab:hover{background:#eaeef2}
+.tab.active{background:#1f883d;border-color:#1a7f37;color:#ffffff}
+.panel{display:none}
+.panel.active{display:block}
+.panel-head{margin-bottom:14px}
+.panel-title{font-size:16px;font-weight:500;margin:0 0 4px}
+.panel-desc{font-size:12px;color:var(--color-text-secondary);margin:0}
+.chart{border:1px solid #d0d7de;border-radius:12px;padding:12px;background:#ffffff}
+.chart svg{display:block;width:100%;height:auto}
+.hint{font-size:12px;color:var(--color-text-secondary);margin-top:16px;border-top:1px solid #d0d7de;padding-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <h1>机票业务概念层级树</h1>
+ <p class="subtitle">点击导航切换主题，或用键盘左右方向键翻页。每个概念都配了一句生活例子。</p>
+ <nav class="nav">
+  <button class="tab active" data-id="flow">流程与系统</button>
+  <button class="tab" data-id="flight">航班与票</button>
+  <button class="tab" data-id="price">票价与钱</button>
+  <button class="tab" data-id="channel">渠道与分销</button>
+  <button class="tab" data-id="data">系统间传数据</button>
+ </nav>
+
+ <section class="panel active" id="flow">
+  <div class="panel-head">
+   <p class="panel-title">流程与系统：一张订单的一生</p>
+   <p class="panel-desc">把订单全流程拆成六层：订单进来、审核放行、订座占位、出票、售后服务、自动化运营，每个概念配一句生活例子。</p>
+  </div>
+  <div class="chart">
+<svg width="100%" viewBox="0 0 680 892" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>流程与系统层级树</title>
+<desc>把订单全流程拆成六层：订单进来、审核放行、订座占位、出票、售后服务、自动化运营，每个概念配一句生活例子。</desc>
+<defs>
+<marker id="arrow1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<style>
+text{font-family:var(--font-sans)}
+.t{font-size:14px;font-weight:500}
+.e{font-size:12px;fill:var(--color-text-secondary)}
+.b{fill:#E6F1FB;stroke:#185FA5;stroke-width:0.5}
+.o{fill:#FAEEDA;stroke:#854F0B;stroke-width:0.5}
+.h1{fill:#0C447C;font-size:14px;font-weight:500}
+.h2{fill:#633806;font-size:14px;font-weight:500}
+</style>
+
+<rect x="180" y="40" width="320" height="56" rx="12" class="b"/>
+<text x="340" y="60" text-anchor="middle" class="h1">流程与系统：一张订单的一生</text>
+<text x="340" y="80" text-anchor="middle" class="e">类比：餐厅——接单 → 审单 → 留座 → 出餐 → 售后 → 自动运营</text>
+<path d="M340 96 L340 110" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow1)"/>
+
+<rect x="40" y="112" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="134" class="h1">① 订单进来</text>
+<text x="180" y="134" class="e">类比：客人怎么下单、单子记在哪</text>
+<rect x="56" y="146" width="134" height="56" rx="8" class="b"/><text x="123" y="166" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">导单</text><text x="123" y="186" text-anchor="middle" dominant-baseline="central" class="e">单子进系统</text>
+<rect x="200" y="146" width="134" height="56" rx="8" class="b"/><text x="267" y="166" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">手工订单</text><text x="267" y="186" text-anchor="middle" dominant-baseline="central" class="e">电话人工录</text>
+<rect x="344" y="146" width="134" height="56" rx="8" class="b"/><text x="411" y="166" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">ERP</text><text x="411" y="186" text-anchor="middle" dominant-baseline="central" class="e">记单子的账本</text>
+<rect x="488" y="146" width="134" height="56" rx="8" class="b"/><text x="555" y="166" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">订单状态</text><text x="555" y="186" text-anchor="middle" dominant-baseline="central" class="e">待支付/待出票</text>
+<path d="M340 228 L340 242" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow1)"/>
+
+<rect x="40" y="244" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="266" class="h1">② 审核放行</text>
+<text x="180" y="266" class="e">类比：这单能不能往下做</text>
+<rect x="56" y="278" width="182" height="56" rx="8" class="b"/><text x="147" y="298" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">直接过单</text><text x="147" y="318" text-anchor="middle" dominant-baseline="central" class="e">规则OK自动放行</text>
+<rect x="248" y="278" width="182" height="56" rx="8" class="b"/><text x="339" y="298" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">锁定订单</text><text x="339" y="318" text-anchor="middle" dominant-baseline="central" class="e">一人处理别人别碰</text>
+<rect x="440" y="278" width="182" height="56" rx="8" class="b"/><text x="531" y="298" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">风控审核</text><text x="531" y="318" text-anchor="middle" dominant-baseline="central" class="e">可疑转人工</text>
+<path d="M340 360 L340 374" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow1)"/>
+
+<rect x="40" y="376" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="398" class="h1">③ 订座占位</text>
+<text x="180" y="398" class="e">类比：先给客人留个位子</text>
+<rect x="56" y="410" width="105" height="56" rx="8" class="b"/><text x="108" y="430" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">智能订位</text><text x="108" y="450" text-anchor="middle" dominant-baseline="central" class="e">自动订座</text>
+<rect x="171" y="410" width="105" height="56" rx="8" class="b"/><text x="223" y="430" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">智能占位</text><text x="223" y="450" text-anchor="middle" dominant-baseline="central" class="e">盯舱位占座</text>
+<rect x="286" y="410" width="105" height="56" rx="8" class="b"/><text x="338" y="430" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">切位</text><text x="338" y="450" text-anchor="middle" dominant-baseline="central" class="e">买断仓位</text>
+<rect x="401" y="410" width="105" height="56" rx="8" class="b"/><text x="453" y="430" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">PCC</text><text x="453" y="450" text-anchor="middle" dominant-baseline="central" class="e">用哪个身份</text>
+<rect x="516" y="410" width="105" height="56" rx="8" class="b"/><text x="568" y="430" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">OID</text><text x="568" y="450" text-anchor="middle" dominant-baseline="central" class="e">出票网点</text>
+<path d="M340 492 L340 506" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow1)"/>
+
+<rect x="40" y="508" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="530" class="h2">④ 出票</text>
+<text x="180" y="530" class="e">类比：正式出餐、把餐号记回单子</text>
+<rect x="56" y="542" width="134" height="56" rx="8" class="o"/><text x="123" y="562" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">出票</text><text x="123" y="582" text-anchor="middle" dominant-baseline="central" class="e">生成票号</text>
+<rect x="200" y="542" width="134" height="56" rx="8" class="o"/><text x="267" y="562" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">手工出票</text><text x="267" y="582" text-anchor="middle" dominant-baseline="central" class="e">自动失败转人工</text>
+<rect x="344" y="542" width="134" height="56" rx="8" class="o"/><text x="411" y="562" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">回填</text><text x="411" y="582" text-anchor="middle" dominant-baseline="central" class="e">票号写回订单</text>
+<rect x="488" y="542" width="134" height="56" rx="8" class="o"/><text x="555" y="562" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">验票</text><text x="555" y="582" text-anchor="middle" dominant-baseline="central" class="e">查票真不真</text>
+<path d="M340 624 L340 638" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow1)"/>
+
+<rect x="40" y="640" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="662" class="h2">⑤ 售后服务</text>
+<text x="180" y="662" class="e">类比：退菜、换菜、餐厅改了安排</text>
+<rect x="56" y="674" width="105" height="56" rx="8" class="o"/><text x="108" y="694" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">废票</text><text x="108" y="714" text-anchor="middle" dominant-baseline="central" class="e">当天撤销</text>
+<rect x="171" y="674" width="105" height="56" rx="8" class="o"/><text x="223" y="694" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">退票</text><text x="223" y="714" text-anchor="middle" dominant-baseline="central" class="e">生效后退款</text>
+<rect x="286" y="674" width="105" height="56" rx="8" class="o"/><text x="338" y="694" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">自愿/非自愿</text><text x="338" y="714" text-anchor="middle" dominant-baseline="central" class="e">扣费/全退</text>
+<rect x="401" y="674" width="105" height="56" rx="8" class="o"/><text x="453" y="694" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">航变</text><text x="453" y="714" text-anchor="middle" dominant-baseline="central" class="e">取消延误改点</text>
+<rect x="516" y="674" width="105" height="56" rx="8" class="o"/><text x="568" y="694" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">保护航班</text><text x="568" y="714" text-anchor="middle" dominant-baseline="central" class="e">改到替代航班</text>
+<path d="M340 756 L340 770" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow1)"/>
+
+<rect x="40" y="772" width="600" height="90" rx="16" fill="var(--color-background-secondary)" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="794" class="h2">⑥ 自动化运营</text>
+<text x="196" y="794" class="e">类比：机器人干活、月底对账</text>
+<rect x="56" y="806" width="279" height="44" rx="8" class="o"/><text x="195" y="828" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">RPA（机器人流程自动化）→ 替人点鼠标</text>
+<rect x="345" y="806" width="279" height="44" rx="8" class="o"/><text x="484" y="828" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">对账（Reconciliation）→ 核对账目</text>
+</svg>
+  </div>
+ </section>
+
+ <section class="panel" id="flight">
+  <div class="panel-head">
+   <p class="panel-title">航班与票：一趟旅程的档案</p>
+   <p class="panel-desc">把航班与票的概念按六层组织：哪家航司、地点、航班本身、舱位、票证凭证、结算与异常，每个概念配一句生活例子。</p>
+  </div>
+  <div class="chart">
+<svg width="100%" viewBox="0 0 680 892" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>航班与票层级树</title>
+<desc>把航班与票的概念按六层组织：哪家航司、地点、航班本身、舱位、票证凭证、结算与异常，每个概念配一句生活例子。</desc>
+<defs>
+<marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<style>
+text{font-family:var(--font-sans)}
+.t{font-size:14px;font-weight:500}
+.e{font-size:12px;fill:var(--color-text-secondary)}
+.b{fill:#E6F1FB;stroke:#185FA5;stroke-width:0.5}
+.o{fill:#FAEEDA;stroke:#854F0B;stroke-width:0.5}
+.h1{fill:#0C447C;font-size:14px;font-weight:500}
+.h2{fill:#633806;font-size:14px;font-weight:500}
+</style>
+
+<rect x="180" y="40" width="320" height="56" rx="12" class="b"/>
+<text x="340" y="60" text-anchor="middle" class="h1">航班与票：一趟旅程的档案</text>
+<text x="340" y="80" text-anchor="middle" class="e">类比：坐火车——哪家公司、哪到哪、哪趟车、什么座、什么票</text>
+<path d="M340 96 L340 110" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+<rect x="40" y="112" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="134" class="h1">① 哪家航司</text>
+<text x="180" y="134" class="e">类比：哪家航空公司 / 谁卖票谁开车</text>
+<rect x="56" y="146" width="134" height="56" rx="8" class="b"/><text x="123" y="166" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">二字码</text><text x="123" y="186" text-anchor="middle" dominant-baseline="central" class="e">CA=国航</text>
+<rect x="200" y="146" width="134" height="56" rx="8" class="b"/><text x="267" y="166" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">市场方</text><text x="267" y="186" text-anchor="middle" dominant-baseline="central" class="e">卖票的</text>
+<rect x="344" y="146" width="134" height="56" rx="8" class="b"/><text x="411" y="166" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">实际承运人</text><text x="411" y="186" text-anchor="middle" dominant-baseline="central" class="e">真开飞机的</text>
+<rect x="488" y="146" width="134" height="56" rx="8" class="b"/><text x="555" y="166" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">代码共享</text><text x="555" y="186" text-anchor="middle" dominant-baseline="central" class="e">一车挂两号</text>
+<path d="M340 228 L340 242" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+<rect x="40" y="244" width="600" height="70" rx="16" fill="var(--color-background-secondary)" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="266" class="h1">② 地点</text>
+<text x="140" y="266" class="e">类比：出发站和到达站</text>
+<rect x="56" y="278" width="279" height="28" rx="8" class="b"/><text x="195" y="292" text-anchor="middle" dominant-baseline="central" class="e">机场三字码 PEK / SHA（具体机场）</text>
+<rect x="345" y="278" width="279" height="28" rx="8" class="b"/><text x="484" y="292" text-anchor="middle" dominant-baseline="central" class="e">城市码 BJS（含多个机场）</text>
+<path d="M340 314 L340 328" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+<rect x="40" y="330" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="352" class="h1">③ 航班本身</text>
+<text x="196" y="352" class="e">类比：哪趟车、几节、什么车型、停不停</text>
+<rect x="56" y="364" width="105" height="56" rx="8" class="b"/><text x="108" y="384" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">航班号</text><text x="108" y="404" text-anchor="middle" dominant-baseline="central" class="e">CA1501</text>
+<rect x="171" y="364" width="105" height="56" rx="8" class="b"/><text x="223" y="384" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">航段</text><text x="223" y="404" text-anchor="middle" dominant-baseline="central" class="e">起飞到降落</text>
+<rect x="286" y="364" width="105" height="56" rx="8" class="b"/><text x="338" y="384" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">航段数</text><text x="338" y="404" text-anchor="middle" dominant-baseline="central" class="e">飞了几截</text>
+<rect x="401" y="364" width="105" height="56" rx="8" class="b"/><text x="453" y="384" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">机型代码</text><text x="453" y="404" text-anchor="middle" dominant-baseline="central" class="e">321/788</text>
+<rect x="516" y="364" width="105" height="56" rx="8" class="b"/><text x="568" y="384" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">经停/中转</text><text x="568" y="404" text-anchor="middle" dominant-baseline="central" class="e">停不停换车</text>
+<path d="M340 446 L340 460" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+<rect x="40" y="462" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="484" class="h1">④ 舱位</text>
+<text x="140" y="484" class="e">类比：坐二等座还是一等座、挑哪个位子</text>
+<rect x="56" y="496" width="182" height="56" rx="8" class="b"/><text x="147" y="516" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">舱位等级</text><text x="147" y="536" text-anchor="middle" dominant-baseline="central" class="e">头等/公务/经济</text>
+<rect x="248" y="496" width="182" height="56" rx="8" class="b"/><text x="339" y="516" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">座位表 Seat Map</text><text x="339" y="536" text-anchor="middle" dominant-baseline="central" class="e">挑靠窗座位</text>
+<rect x="440" y="496" width="182" height="56" rx="8" class="b"/><text x="531" y="516" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">超售</text><text x="531" y="536" text-anchor="middle" dominant-baseline="central" class="e">多卖几张赌不来</text>
+<path d="M340 578 L340 592" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+<rect x="40" y="594" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="616" class="h2">⑤ 票证凭证</text>
+<text x="196" y="616" class="e">类比：订单号、车票、检票联</text>
+<rect x="56" y="628" width="105" height="56" rx="8" class="o"/><text x="108" y="648" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">PNR</text><text x="108" y="668" text-anchor="middle" dominant-baseline="central" class="e">订了座</text>
+<rect x="171" y="628" width="105" height="56" rx="8" class="o"/><text x="223" y="648" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">大/小编码</text><text x="223" y="668" text-anchor="middle" dominant-baseline="central" class="e">两个系统的号</text>
+<rect x="286" y="628" width="105" height="56" rx="8" class="o"/><text x="338" y="648" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">订座状态</text><text x="338" y="668" text-anchor="middle" dominant-baseline="central" class="e">HK 确认</text>
+<rect x="401" y="628" width="105" height="56" rx="8" class="o"/><text x="453" y="648" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">TK 组</text><text x="453" y="668" text-anchor="middle" dominant-baseline="central" class="e">出票情况</text>
+<rect x="516" y="628" width="105" height="56" rx="8" class="o"/><text x="568" y="648" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">票号/票联</text><text x="568" y="668" text-anchor="middle" dominant-baseline="central" class="e">付了钱/每段联</text>
+<path d="M340 710 L340 724" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+<rect x="40" y="726" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="748" class="h2">⑥ 结算与异常</text>
+<text x="196" y="748" class="e">类比：报销结算、迟到没坐、算错账</text>
+<rect x="56" y="760" width="105" height="56" rx="8" class="o"/><text x="108" y="780" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">三字结算码</text><text x="108" y="800" text-anchor="middle" dominant-baseline="central" class="e">999 国航</text>
+<rect x="171" y="760" width="105" height="56" rx="8" class="o"/><text x="223" y="780" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">BSP</text><text x="223" y="800" text-anchor="middle" dominant-baseline="central" class="e">集中结算</text>
+<rect x="286" y="760" width="105" height="56" rx="8" class="o"/><text x="338" y="780" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">ICS/eTerm</text><text x="338" y="800" text-anchor="middle" dominant-baseline="central" class="e">大系统/黑屏</text>
+<rect x="401" y="760" width="105" height="56" rx="8" class="o"/><text x="453" y="780" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">No Show</text><text x="453" y="800" text-anchor="middle" dominant-baseline="central" class="e">订了没来</text>
+<rect x="516" y="760" width="105" height="56" rx="8" class="o"/><text x="568" y="780" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">ADM/ACM</text><text x="568" y="800" text-anchor="middle" dominant-baseline="central" class="e">罚单/退回</text>
+</svg>
+  </div>
+ </section>
+
+ <section class="panel" id="price">
+  <div class="panel-head">
+   <p class="panel-title">票价与钱：一张票的账怎么算</p>
+   <p class="panel-desc">把一张票的账拆成五层：票价本身、代理赚的钱、舱位与计量、旅客附加费、出票与调价，每个概念配一句生活例子。</p>
+  </div>
+  <div class="chart">
+<svg width="100%" viewBox="0 0 680 776" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>票价与钱层级树</title>
+<desc>把一张票的账拆成五层：票价本身、代理赚的钱、舱位与计量、旅客附加费、出票与调价，每个概念配一句生活例子。</desc>
+<defs>
+<marker id="arrow3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<style>
+text{font-family:var(--font-sans)}
+.t{font-size:14px;font-weight:500}
+.e{font-size:12px;fill:var(--color-text-secondary)}
+.b{fill:#E6F1FB;stroke:#185FA5;stroke-width:0.5}
+.o{fill:#FAEEDA;stroke:#854F0B;stroke-width:0.5}
+.h1{fill:#0C447C;font-size:14px;font-weight:500}
+.h2{fill:#633806;font-size:14px;font-weight:500}
+</style>
+
+<rect x="180" y="40" width="320" height="56" rx="12" class="b"/>
+<text x="340" y="60" text-anchor="middle" class="h1">票价与钱：一张票的账怎么算</text>
+<text x="340" y="80" text-anchor="middle" class="e">类比：点菜 → 结账 → 退换菜</text>
+<path d="M340 96 L340 110" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow3)"/>
+
+<rect x="40" y="112" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="134" class="h1">① 票价本身</text>
+<text x="180" y="134" class="e">类比：菜单标价与最终结账</text>
+<rect x="56" y="146" width="72" height="56" rx="8" class="b"/><text x="92" y="166" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">公布价</text><text x="92" y="186" text-anchor="middle" dominant-baseline="central" class="e">明码标价</text>
+<rect x="138" y="146" width="72" height="56" rx="8" class="b"/><text x="174" y="166" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">私有价</text><text x="174" y="186" text-anchor="middle" dominant-baseline="central" class="e">协议价</text>
+<rect x="220" y="146" width="72" height="56" rx="8" class="b"/><text x="256" y="166" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">转私有</text><text x="256" y="186" text-anchor="middle" dominant-baseline="central" class="e">按协议结账</text>
+<rect x="302" y="146" width="72" height="56" rx="8" class="b"/><text x="338" y="166" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">裸票价</text><text x="338" y="186" text-anchor="middle" dominant-baseline="central" class="e">不含税</text>
+<rect x="384" y="146" width="72" height="56" rx="8" class="b"/><text x="420" y="166" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">燃油费</text><text x="420" y="186" text-anchor="middle" dominant-baseline="central" class="e">按段收油钱</text>
+<rect x="466" y="146" width="72" height="56" rx="8" class="b"/><text x="502" y="166" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">机建费</text><text x="502" y="186" text-anchor="middle" dominant-baseline="central" class="e">50元每段</text>
+<rect x="548" y="146" width="72" height="56" rx="8" class="b"/><text x="584" y="166" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">税费</text><text x="584" y="186" text-anchor="middle" dominant-baseline="central" class="e">几项加起来</text>
+<path d="M340 228 L340 242" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow3)"/>
+
+<rect x="40" y="244" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="266" class="h1">② 代理赚的钱</text>
+<text x="196" y="266" class="e">类比：中间商赚的差价</text>
+<rect x="56" y="278" width="105" height="56" rx="8" class="b"/><text x="108" y="298" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">返点</text><text x="108" y="318" text-anchor="middle" dominant-baseline="central" class="e">上游返钱</text>
+<rect x="171" y="278" width="105" height="56" rx="8" class="b"/><text x="223" y="298" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">留钱</text><text x="223" y="318" text-anchor="middle" dominant-baseline="central" class="e">自己加价</text>
+<rect x="286" y="278" width="105" height="56" rx="8" class="b"/><text x="338" y="298" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">航段费</text><text x="338" y="318" text-anchor="middle" dominant-baseline="central" class="e">按段返钱</text>
+<rect x="401" y="278" width="105" height="56" rx="8" class="b"/><text x="453" y="298" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">佣金</text><text x="453" y="318" text-anchor="middle" dominant-baseline="central" class="e">按比例抽成</text>
+<rect x="516" y="278" width="105" height="56" rx="8" class="b"/><text x="568" y="298" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">净价</text><text x="568" y="318" text-anchor="middle" dominant-baseline="central" class="e">拿货成本</text>
+<path d="M340 360 L340 374" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow3)"/>
+
+<rect x="40" y="376" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="398" class="h1">③ 舱位与计量</text>
+<text x="196" y="398" class="e">类比：按什么单位卖、算几份</text>
+<rect x="56" y="410" width="182" height="56" rx="8" class="b"/><text x="147" y="430" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">RBD 舱位桶</text><text x="147" y="450" text-anchor="middle" dominant-baseline="central" class="e">不同价的桶</text>
+<rect x="248" y="410" width="182" height="56" rx="8" class="b"/><text x="339" y="430" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">SKU</text><text x="339" y="450" text-anchor="middle" dominant-baseline="central" class="e">可售最小单位</text>
+<rect x="440" y="410" width="182" height="56" rx="8" class="b"/><text x="531" y="430" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">定级航段</text><text x="531" y="450" text-anchor="middle" dominant-baseline="central" class="e">会员升保级段数</text>
+<path d="M340 492 L340 506" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow3)"/>
+
+<rect x="40" y="508" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="530" class="h2">④ 旅客附加费</text>
+<text x="196" y="530" class="e">类比：退换货的手续费</text>
+<rect x="56" y="542" width="279" height="56" rx="8" class="o"/><text x="195" y="562" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">退票费 Refund Fee</text><text x="195" y="582" text-anchor="middle" dominant-baseline="central" class="e">不飞了扣的钱</text>
+<rect x="345" y="542" width="279" height="56" rx="8" class="o"/><text x="484" y="562" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">变更费 Change Fee</text><text x="484" y="582" text-anchor="middle" dominant-baseline="central" class="e">改签收的钱</text>
+<path d="M340 624 L340 638" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow3)"/>
+
+<rect x="40" y="640" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="662" class="h2">⑤ 出票与调价</text>
+<text x="196" y="662" class="e">类比：买贵了退差价 / 升级套餐</text>
+<rect x="56" y="674" width="105" height="56" rx="8" class="o"/><text x="108" y="694" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">快速出票</text><text x="108" y="714" text-anchor="middle" dominant-baseline="central" class="e">秒出票</text>
+<rect x="171" y="674" width="105" height="56" rx="8" class="o"/><text x="223" y="694" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">换开</text><text x="223" y="714" text-anchor="middle" dominant-baseline="central" class="e">退旧出新</text>
+<rect x="286" y="674" width="105" height="56" rx="8" class="o"/><text x="338" y="694" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">降价</text><text x="338" y="714" text-anchor="middle" dominant-baseline="central" class="e">退差价</text>
+<rect x="401" y="674" width="105" height="56" rx="8" class="o"/><text x="453" y="694" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">升舱</text><text x="453" y="714" text-anchor="middle" dominant-baseline="central" class="e">补差价升级</text>
+<rect x="516" y="674" width="105" height="56" rx="8" class="o"/><text x="568" y="694" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">降舱</text><text x="568" y="714" text-anchor="middle" dominant-baseline="central" class="e">换低舱</text>
+</svg>
+  </div>
+ </section>
+
+ <section class="panel" id="channel">
+  <div class="panel-head">
+   <p class="panel-title">渠道与分销：把票从航司卖到旅客手里</p>
+   <p class="panel-desc">把机票分销比作把商品从厂家卖到消费者，分为七组概念：谁在卖票、通过什么渠道、上游数据、卖什么价、怎么查价与系统、钱怎么结、谁定规矩。</p>
+  </div>
+  <div class="chart">
+<svg width="100%" viewBox="0 0 680 1046" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>渠道与分销层级树</title>
+<desc>把机票分销比作把商品从厂家卖到消费者，分为七组概念：谁在卖票、通过什么渠道、上游数据、卖什么价、怎么查价与系统、钱怎么结、谁定规矩，每个概念配一句生活例子。</desc>
+<defs>
+<marker id="arrow4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<rect x="160" y="40" width="360" height="60" rx="12" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="340" y="62" text-anchor="middle" fill="#0C447C" font-family="var(--font-sans)" font-size="14" font-weight="500">机票分销：把票从航司卖到旅客手里</text>
+<text x="340" y="82" text-anchor="middle" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">类比：把商品从厂家卖到消费者</text>
+<path d="M340 100 L340 114" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow4)"/>
+
+<rect x="40" y="118" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="140" fill="#0C447C" font-family="var(--font-sans)" font-size="14" font-weight="500">一、谁在卖票</text>
+<text x="196" y="140" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">类比：厂家 → 经销商 → 门店 → 消费者</text>
+<rect x="56" y="160" width="105" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="108.5" y="180" text-anchor="middle" dominant-baseline="central" fill="#0C447C" font-family="var(--font-sans)" font-size="14" font-weight="500">航司</text>
+<text x="108.5" y="200" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">生产厂家</text>
+<rect x="171" y="160" width="105" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="223.5" y="180" text-anchor="middle" dominant-baseline="central" fill="#0C447C" font-family="var(--font-sans)" font-size="14" font-weight="500">代理</text>
+<text x="223.5" y="200" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">经销商</text>
+<rect x="286" y="160" width="105" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="338.5" y="180" text-anchor="middle" dominant-baseline="central" fill="#0C447C" font-family="var(--font-sans)" font-size="14" font-weight="500">OTA</text>
+<text x="338.5" y="200" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">线上门店</text>
+<rect x="401" y="160" width="105" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="453.5" y="180" text-anchor="middle" dominant-baseline="central" fill="#0C447C" font-family="var(--font-sans)" font-size="14" font-weight="500">TMC</text>
+<text x="453.5" y="200" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">差旅管家</text>
+<rect x="516" y="160" width="105" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="568.5" y="180" text-anchor="middle" dominant-baseline="central" fill="#0C447C" font-family="var(--font-sans)" font-size="14" font-weight="500">GSA</text>
+<text x="568.5" y="200" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">区域总代</text>
+<path d="M340 234 L340 248" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow4)"/>
+
+<rect x="40" y="250" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="272" fill="#0C447C" font-family="var(--font-sans)" font-size="14" font-weight="500">二、通过什么渠道</text>
+<text x="212" y="272" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">类比：货架 / 直营店 / 新柜台</text>
+<rect x="56" y="292" width="105" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="108.5" y="312" text-anchor="middle" dominant-baseline="central" fill="#0C447C" font-family="var(--font-sans)" font-size="14" font-weight="500">CRS</text>
+<text x="108.5" y="332" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">自家柜台</text>
+<rect x="171" y="292" width="105" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="223.5" y="312" text-anchor="middle" dominant-baseline="central" fill="#0C447C" font-family="var(--font-sans)" font-size="14" font-weight="500">GDS</text>
+<text x="223.5" y="332" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">大货架(1A/1E)</text>
+<rect x="286" y="292" width="105" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="338.5" y="312" text-anchor="middle" dominant-baseline="central" fill="#0C447C" font-family="var(--font-sans)" font-size="14" font-weight="500">NDC</text>
+<text x="338.5" y="332" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">新货架摆套餐</text>
+<rect x="401" y="292" width="105" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="453.5" y="312" text-anchor="middle" dominant-baseline="central" fill="#0C447C" font-family="var(--font-sans)" font-size="14" font-weight="500">API</text>
+<text x="453.5" y="332" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">直营直连</text>
+<rect x="516" y="292" width="105" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="568.5" y="312" text-anchor="middle" dominant-baseline="central" fill="#0C447C" font-family="var(--font-sans)" font-size="14" font-weight="500">聚合器</text>
+<text x="568.5" y="332" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">代购多家</text>
+<path d="M340 366 L340 380" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow4)"/>
+
+<rect x="40" y="382" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="404" fill="#0C447C" font-family="var(--font-sans)" font-size="14" font-weight="500">三、上游数据从哪来</text>
+<text x="212" y="404" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">类比：供货目录总部</text>
+<rect x="56" y="424" width="134" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="123" y="444" text-anchor="middle" dominant-baseline="central" fill="#0C447C" font-family="var(--font-sans)" font-size="14" font-weight="500">ATPCO</text>
+<text x="123" y="464" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">价目表总部</text>
+<rect x="200" y="424" width="134" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="267" y="444" text-anchor="middle" dominant-baseline="central" fill="#0C447C" font-family="var(--font-sans)" font-size="14" font-weight="500">票规</text>
+<text x="267" y="464" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">使用说明书</text>
+<rect x="344" y="424" width="134" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="411" y="444" text-anchor="middle" dominant-baseline="central" fill="#0C447C" font-family="var(--font-sans)" font-size="14" font-weight="500">OAG</text>
+<text x="411" y="464" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">航班时刻表</text>
+<rect x="488" y="424" width="134" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="555" y="444" text-anchor="middle" dominant-baseline="central" fill="#0C447C" font-family="var(--font-sans)" font-size="14" font-weight="500">SITA</text>
+<text x="555" y="464" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">内部通讯网</text>
+<path d="M340 498 L340 512" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow4)"/>
+
+<rect x="40" y="514" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="536" fill="#0C447C" font-family="var(--font-sans)" font-size="14" font-weight="500">四、卖什么价格</text>
+<text x="180" y="536" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">类比：商场标价 vs 大客户合同价</text>
+<rect x="56" y="556" width="182" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="147" y="576" text-anchor="middle" dominant-baseline="central" fill="#0C447C" font-family="var(--font-sans)" font-size="14" font-weight="500">公布运价</text>
+<text x="147" y="596" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">商场明码标价</text>
+<rect x="248" y="556" width="182" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="339" y="576" text-anchor="middle" dominant-baseline="central" fill="#0C447C" font-family="var(--font-sans)" font-size="14" font-weight="500">私有运价</text>
+<text x="339" y="596" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">大客户合同价</text>
+<rect x="440" y="556" width="182" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="531" y="576" text-anchor="middle" dominant-baseline="central" fill="#0C447C" font-family="var(--font-sans)" font-size="14" font-weight="500">公布转私有</text>
+<text x="531" y="596" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">按合同价结账</text>
+<path d="M340 630 L340 644" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow4)"/>
+
+<rect x="40" y="646" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="668" fill="#633806" font-family="var(--font-sans)" font-size="14" font-weight="500">五、怎么查价 / 用什么系统</text>
+<text x="248" y="668" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">类比：翻目录 / 收银系统</text>
+<rect x="56" y="688" width="134" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="123" y="708" text-anchor="middle" dominant-baseline="central" fill="#633806" font-family="var(--font-sans)" font-size="14" font-weight="500">MP</text>
+<text x="123" y="728" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">翻厚目录查</text>
+<rect x="200" y="688" width="134" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="267" y="708" text-anchor="middle" dominant-baseline="central" fill="#633806" font-family="var(--font-sans)" font-size="14" font-weight="500">MPIS</text>
+<text x="267" y="728" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">扫码秒出价</text>
+<rect x="344" y="688" width="134" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="411" y="708" text-anchor="middle" dominant-baseline="central" fill="#633806" font-family="var(--font-sans)" font-size="14" font-weight="500">PSS</text>
+<text x="411" y="728" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">厂家总系统</text>
+<rect x="488" y="688" width="134" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="555" y="708" text-anchor="middle" dominant-baseline="central" fill="#633806" font-family="var(--font-sans)" font-size="14" font-weight="500">DCS</text>
+<text x="555" y="728" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">值机柜台系统</text>
+<path d="M340 762 L340 776" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow4)"/>
+
+<rect x="40" y="778" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="800" fill="#633806" font-family="var(--font-sans)" font-size="14" font-weight="500">六、钱怎么结</text>
+<text x="164" y="800" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">类比：统一收银台</text>
+<rect x="56" y="820" width="134" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="123" y="840" text-anchor="middle" dominant-baseline="central" fill="#633806" font-family="var(--font-sans)" font-size="14" font-weight="500">BSP</text>
+<text x="123" y="860" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">统一收银台</text>
+<rect x="200" y="820" width="134" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="267" y="840" text-anchor="middle" dominant-baseline="central" fill="#633806" font-family="var(--font-sans)" font-size="14" font-weight="500">ARC</text>
+<text x="267" y="860" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">北美收银台</text>
+<rect x="344" y="820" width="134" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="411" y="840" text-anchor="middle" dominant-baseline="central" fill="#633806" font-family="var(--font-sans)" font-size="14" font-weight="500">ICH</text>
+<text x="411" y="860" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">厂家间对账</text>
+<rect x="488" y="820" width="134" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="555" y="840" text-anchor="middle" dominant-baseline="central" fill="#633806" font-family="var(--font-sans)" font-size="14" font-weight="500">CASS</text>
+<text x="555" y="860" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">货运收银台</text>
+<path d="M340 894 L340 908" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow4)"/>
+
+<rect x="40" y="910" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="932" fill="#633806" font-family="var(--font-sans)" font-size="14" font-weight="500">七、谁定规矩</text>
+<text x="164" y="932" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">类比：商会与监管机构</text>
+<rect x="56" y="952" width="134" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="123" y="972" text-anchor="middle" dominant-baseline="central" fill="#633806" font-family="var(--font-sans)" font-size="14" font-weight="500">IATA</text>
+<text x="123" y="992" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">行业商会</text>
+<rect x="200" y="952" width="134" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="267" y="972" text-anchor="middle" dominant-baseline="central" fill="#633806" font-family="var(--font-sans)" font-size="14" font-weight="500">ICAO</text>
+<text x="267" y="992" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">政府监管</text>
+<rect x="344" y="952" width="134" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="411" y="972" text-anchor="middle" dominant-baseline="central" fill="#633806" font-family="var(--font-sans)" font-size="14" font-weight="500">ACI</text>
+<text x="411" y="992" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">机场协会</text>
+<rect x="488" y="952" width="134" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="555" y="972" text-anchor="middle" dominant-baseline="central" fill="#633806" font-family="var(--font-sans)" font-size="14" font-weight="500">CANSO</text>
+<text x="555" y="992" text-anchor="middle" dominant-baseline="central" fill="var(--color-text-secondary)" font-family="var(--font-sans)" font-size="12">空管联盟</text>
+</svg>
+  </div>
+ </section>
+
+ <section class="panel" id="data">
+  <div class="panel-head">
+   <p class="panel-title">系统之间怎么传数据</p>
+   <p class="panel-desc">把系统间通信拆成五层：数据格式、传输协议、接口规范、安全与网关、调用追踪，每个概念配一句生活例子。</p>
+  </div>
+  <div class="chart">
+<svg width="100%" viewBox="0 0 680 776" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>系统之间怎么传数据层级树</title>
+<desc>把系统间通信拆成五层：数据格式、传输协议、接口规范、安全与网关、调用追踪，每个概念配一句生活例子。</desc>
+<defs>
+<marker id="arrow5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<style>
+text{font-family:var(--font-sans)}
+.t{font-size:14px;font-weight:500}
+.e{font-size:12px;fill:var(--color-text-secondary)}
+.b{fill:#E6F1FB;stroke:#185FA5;stroke-width:0.5}
+.o{fill:#FAEEDA;stroke:#854F0B;stroke-width:0.5}
+.h1{fill:#0C447C;font-size:14px;font-weight:500}
+.h2{fill:#633806;font-size:14px;font-weight:500}
+</style>
+
+<rect x="180" y="40" width="320" height="56" rx="12" class="b"/>
+<text x="340" y="60" text-anchor="middle" class="h1">系统之间怎么传数据</text>
+<text x="340" y="80" text-anchor="middle" class="e">类比：两个人通信——写什么、怎么送、如何认人</text>
+<path d="M340 96 L340 110" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow5)"/>
+
+<rect x="40" y="112" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="134" class="h1">① 数据格式</text>
+<text x="180" y="134" class="e">类比：用什么语言、什么格式写信</text>
+<rect x="56" y="146" width="105" height="56" rx="8" class="b"/><text x="108" y="166" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">XML / JSON</text><text x="108" y="186" text-anchor="middle" dominant-baseline="central" class="e">两种写法</text>
+<rect x="171" y="146" width="105" height="56" rx="8" class="b"/><text x="223" y="166" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">JSON Schema</text><text x="223" y="186" text-anchor="middle" dominant-baseline="central" class="e">格式说明书</text>
+<rect x="286" y="146" width="105" height="56" rx="8" class="b"/><text x="338" y="166" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">DTO</text><text x="338" y="186" text-anchor="middle" dominant-baseline="central" class="e">快递信封</text>
+<rect x="401" y="146" width="105" height="56" rx="8" class="b"/><text x="453" y="166" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">Header/Payload</text><text x="453" y="186" text-anchor="middle" dominant-baseline="central" class="e">信封头/正文</text>
+<rect x="516" y="146" width="105" height="56" rx="8" class="b"/><text x="568" y="166" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">查价结果</text><text x="568" y="186" text-anchor="middle" dominant-baseline="central" class="e">报价与明细分离</text>
+<path d="M340 228 L340 242" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow5)"/>
+
+<rect x="40" y="244" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="266" class="h1">② 传输协议</text>
+<text x="196" y="266" class="e">类比：走什么路、用什么方式送</text>
+<rect x="56" y="278" width="105" height="56" rx="8" class="b"/><text x="108" y="298" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">HTTP/HTTPS</text><text x="108" y="318" text-anchor="middle" dominant-baseline="central" class="e">运输方式</text>
+<rect x="171" y="278" width="105" height="56" rx="8" class="b"/><text x="223" y="298" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">SOAP</text><text x="223" y="318" text-anchor="middle" dominant-baseline="central" class="e">老式 XML 信封</text>
+<rect x="286" y="278" width="105" height="56" rx="8" class="b"/><text x="338" y="298" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">REST</text><text x="338" y="318" text-anchor="middle" dominant-baseline="central" class="e">轻量风格</text>
+<rect x="401" y="278" width="105" height="56" rx="8" class="b"/><text x="453" y="298" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">HTTP 方法</text><text x="453" y="318" text-anchor="middle" dominant-baseline="central" class="e">查建改删</text>
+<rect x="516" y="278" width="105" height="56" rx="8" class="b"/><text x="568" y="298" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">状态码</text><text x="568" y="318" text-anchor="middle" dominant-baseline="central" class="e">200/400/500</text>
+<path d="M340 360 L340 374" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow5)"/>
+
+<rect x="40" y="376" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="398" class="h1">③ 接口规范</text>
+<text x="196" y="398" class="e">类比：通信双方约定的规矩说明书</text>
+<rect x="56" y="410" width="182" height="56" rx="8" class="b"/><text x="147" y="430" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">WSDL</text><text x="147" y="450" text-anchor="middle" dominant-baseline="central" class="e">SOAP 的说明书</text>
+<rect x="248" y="410" width="182" height="56" rx="8" class="b"/><text x="339" y="430" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">OpenAPI / Swagger</text><text x="339" y="450" text-anchor="middle" dominant-baseline="central" class="e">REST 的说明书</text>
+<rect x="440" y="410" width="182" height="56" rx="8" class="b"/><text x="531" y="430" text-anchor="middle" dominant-baseline="central" class="t" fill="#0C447C">WSAP</text><text x="531" y="450" text-anchor="middle" dominant-baseline="central" class="e">接入配置包</text>
+<path d="M340 492 L340 506" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow5)"/>
+
+<rect x="40" y="508" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="530" class="h2">④ 安全与网关</text>
+<text x="196" y="530" class="e">类比：门卫验身份、传达室转交</text>
+<rect x="56" y="542" width="182" height="56" rx="8" class="o"/><text x="147" y="562" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">Token / JWT</text><text x="147" y="582" text-anchor="middle" dominant-baseline="central" class="e">通行证</text>
+<rect x="248" y="542" width="182" height="56" rx="8" class="o"/><text x="339" y="562" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">API 网关</text><text x="339" y="582" text-anchor="middle" dominant-baseline="central" class="e">统一入口验身份</text>
+<rect x="440" y="542" width="182" height="56" rx="8" class="o"/><text x="531" y="562" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">Webhook 回调</text><text x="531" y="582" text-anchor="middle" dominant-baseline="central" class="e">好事主动通知你</text>
+<path d="M340 624 L340 638" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow5)"/>
+
+<rect x="40" y="640" width="600" height="116" rx="16" fill="var(--color-background-secondary)" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="662" class="h2">⑤ 调用追踪</text>
+<text x="196" y="662" class="e">类比：给每封信编号，方便查</text>
+<rect x="56" y="674" width="105" height="56" rx="8" class="o"/><text x="108" y="694" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">referenceId</text><text x="108" y="714" text-anchor="middle" dominant-baseline="central" class="e">我的业务号</text>
+<rect x="171" y="674" width="105" height="56" rx="8" class="o"/><text x="223" y="694" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">幂等键</text><text x="223" y="714" text-anchor="middle" dominant-baseline="central" class="e">防重复提交</text>
+<rect x="286" y="674" width="105" height="56" rx="8" class="o"/><text x="338" y="694" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">requestId</text><text x="338" y="714" text-anchor="middle" dominant-baseline="central" class="e">这次请求号</text>
+<rect x="401" y="674" width="105" height="56" rx="8" class="o"/><text x="453" y="694" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">traceId</text><text x="453" y="714" text-anchor="middle" dominant-baseline="central" class="e">整条链号</text>
+<rect x="516" y="674" width="105" height="56" rx="8" class="o"/><text x="568" y="694" text-anchor="middle" dominant-baseline="central" class="t" fill="#633806">session/data</text><text x="568" y="714" text-anchor="middle" dominant-baseline="central" class="e">流程令牌</text>
+</svg>
+  </div>
+ </section>
+
+ <p class="hint">提示：每个主题的完整概念与例子都在图中。点击顶部导航或用键盘 ← → 切换；也可在网址后加 #flow / #flight / #price / #channel / #data 直接打开对应主题。</p>
+</div>
+<script>
+(function(){
+ var tabs=Array.prototype.slice.call(document.querySelectorAll('.tab'));
+ var panels=Array.prototype.slice.call(document.querySelectorAll('.panel'));
+ function activate(i){
+  tabs.forEach(function(t,idx){t.classList.toggle('active',idx===i);});
+  panels.forEach(function(p,idx){p.classList.toggle('active',idx===i);});
+ }
+ tabs.forEach(function(t,i){
+  t.addEventListener('click',function(){
+   activate(i);
+   try{history.replaceState(null,'','#'+panels[i].id);}catch(e){}
+  });
+ });
+ document.addEventListener('keydown',function(e){
+  var cur=tabs.findIndex(function(t){return t.classList.contains('active');});
+  if(e.key==='ArrowRight'){activate((cur+1)%tabs.length);}
+  else if(e.key==='ArrowLeft'){activate((cur-1+tabs.length)%tabs.length);}
+ });
+ var id=location.hash.replace('#','');
+ var idx=panels.findIndex(function(p){return p.id===id;});
+ activate(idx>=0?idx:0);
+})();
+</script>
+</body>
+</html>
